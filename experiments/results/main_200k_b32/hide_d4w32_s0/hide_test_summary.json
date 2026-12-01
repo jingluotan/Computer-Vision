@@ -1,0 +1,15 @@
+{
+ "name": "main_200k_b32/hide_d4w32_s0",
+ "dataset": "hide",
+ "split": "test",
+ "n": 2025,
+ "arch": "nafnet32_d4",
+ "arch_args": {},
+ "step": 200000,
+ "fp16": false,
+ "protocol": "standard",
+ "psnr": 31.097690532681433,
+ "ssim": 0.9226752644115024,
+ "ssim_matlab": 0.9229291156191884,
+ "psnr_in": 23.952992634297
+}

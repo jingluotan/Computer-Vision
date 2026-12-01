@@ -1,0 +1,20 @@
+{
+ "name": "main_100k_b16/realblur_r_nafnet32_s0",
+ "dataset": "realblur_r",
+ "split": "test",
+ "n": 980,
+ "arch": "nafnet32",
+ "arch_args": {},
+ "step": 100000,
+ "fp16": false,
+ "protocol": "realblur_ecc",
+ "psnr": 38.18677513945467,
+ "ssim": 0.9623350111805663,
+ "psnr_noalign": 36.47214637826052,
+ "ssim_noalign": 0.9557998410901245,
+ "ecc_ok": 1.0,
+ "ecc_cc": 0.9814508945317262,
+ "valid_frac": 0.9968066342022954,
+ "psnr_in": 33.92788164619367,
+ "ecc_fail": 0
+}

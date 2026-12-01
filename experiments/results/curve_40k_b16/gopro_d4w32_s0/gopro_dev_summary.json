@@ -1,0 +1,15 @@
+{
+ "name": "curve_40k_b16/gopro_d4w32_s0",
+ "dataset": "gopro",
+ "split": "dev",
+ "n": 250,
+ "arch": "nafnet32_d4",
+ "arch_args": {},
+ "step": 40000,
+ "fp16": false,
+ "protocol": "standard",
+ "psnr": 33.65407665151747,
+ "ssim": 0.9439438965320587,
+ "ssim_matlab": 0.9465956780910492,
+ "psnr_in": 27.360572693817225
+}

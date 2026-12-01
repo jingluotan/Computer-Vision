@@ -1,0 +1,15 @@
+{
+ "name": "main_200k_b32/gopro_d4w32_s0",
+ "dataset": "gopro",
+ "split": "test",
+ "n": 1111,
+ "arch": "nafnet32_d4",
+ "arch_args": {},
+ "step": 200000,
+ "fp16": false,
+ "protocol": "standard",
+ "psnr": 32.97222251775868,
+ "ssim": 0.9393920162365739,
+ "ssim_matlab": 0.9392687227144422,
+ "psnr_in": 25.640137742273197
+}

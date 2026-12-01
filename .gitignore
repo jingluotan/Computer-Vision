@@ -1,11 +1,19 @@
+# datasets and caches
 GOPRO_Large/
 GOPRO_Large_all/
 *.zip
+/data/
+# environments and caches
 .venv/
 venv/
 __pycache__/
 *.pyc
-results/
+.env
+# generated outputs (curated results live in experiments/results/)
+/results/
+/runs/
+/logs/
+/weights/
+*.pth
 train_pairs.png
 test_pairs.png
-.env

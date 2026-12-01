@@ -1,0 +1,15 @@
+{
+ "name": "reference/gopro_official_nafnet32",
+ "dataset": "gopro",
+ "split": "test",
+ "n": 1111,
+ "arch": "nafnet32",
+ "arch_args": {},
+ "step": null,
+ "fp16": false,
+ "protocol": "standard",
+ "ckpt": "NAFNet-GoPro-width32.pth (megvii-research/NAFNet release)",
+ "psnr": 32.87047716202571,
+ "ssim": 0.93804676102476,
+ "psnr_in": 25.640137742273197
+}

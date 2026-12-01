@@ -1,0 +1,11 @@
+step,images,psnr
+10000,gopro-dev-50,31.1084
+20000,gopro-dev-50,32.1995
+30000,gopro-dev-50,32.8103
+40000,gopro-dev-50,33.2386
+50000,gopro-dev-50,33.4715
+60000,gopro-dev-50,33.8920
+70000,gopro-dev-50,34.0727
+80000,gopro-dev-50,34.2602
+90000,gopro-dev-50,34.4007
+100000,gopro-dev-50,34.4276

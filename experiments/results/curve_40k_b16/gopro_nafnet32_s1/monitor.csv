@@ -1,0 +1,5 @@
+step,images,psnr
+10000,gopro-dev-250,31.0102
+20000,gopro-dev-250,32.1669
+30000,gopro-dev-250,32.8208
+40000,gopro-dev-250,33.0446

@@ -1,0 +1,22 @@
+{
+ "name": "main_200k_b32/realblur_r_d4w32_s0",
+ "dataset": "realblur_r",
+ "split": "test",
+ "n": 980,
+ "arch": "nafnet32_d4",
+ "arch_args": {
+  "odd_avg": false
+ },
+ "step": 200000,
+ "fp16": false,
+ "protocol": "realblur_ecc",
+ "psnr": 39.10898879610606,
+ "ssim": 0.9688777221100671,
+ "psnr_noalign": 36.72768816912215,
+ "ssim_noalign": 0.9601777975048338,
+ "ecc_ok": 1.0,
+ "ecc_cc": 0.9858541140744457,
+ "valid_frac": 0.9969238021544048,
+ "psnr_in": 33.92788164619367,
+ "ecc_fail": 0
+}

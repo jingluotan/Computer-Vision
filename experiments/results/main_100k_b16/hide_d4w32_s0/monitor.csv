@@ -1,0 +1,11 @@
+step,images,psnr
+10000,hide-train-50,27.0345
+20000,hide-train-50,27.9384
+30000,hide-train-50,28.3859
+40000,hide-train-50,28.5206
+50000,hide-train-50,28.9343
+60000,hide-train-50,29.1979
+70000,hide-train-50,29.3348
+80000,hide-train-50,29.4531
+90000,hide-train-50,29.5186
+100000,hide-train-50,29.5378

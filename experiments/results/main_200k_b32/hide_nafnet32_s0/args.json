@@ -1,0 +1,22 @@
+{
+ "dataset": "hide",
+ "subset": "train",
+ "arch": "nafnet32",
+ "arch_args": {},
+ "seed": 0,
+ "iters": 200000,
+ "bs_per_gpu": 8,
+ "world": 4,
+ "lr": 0.001,
+ "eta_min": 1e-07,
+ "wd": 0.001,
+ "clip": 0.01,
+ "workers": 3,
+ "patch": 256,
+ "eval_split": "auto",
+ "eval_n": 50,
+ "eval_every": 10000,
+ "keep_every": 0,
+ "no_compile": false,
+ "batch": 32
+}

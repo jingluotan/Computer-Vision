@@ -1,0 +1,11 @@
+step,images,psnr
+10000,realblur_r-train-50,38.1236
+20000,realblur_r-train-50,38.4298
+30000,realblur_r-train-50,38.7232
+40000,realblur_r-train-50,38.8633
+50000,realblur_r-train-50,39.2517
+60000,realblur_r-train-50,39.3211
+70000,realblur_r-train-50,39.5449
+80000,realblur_r-train-50,39.6940
+90000,realblur_r-train-50,39.8476
+100000,realblur_r-train-50,39.8681

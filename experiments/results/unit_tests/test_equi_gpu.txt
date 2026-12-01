@@ -1,0 +1,114 @@
+# python scripts/test_equi.py --gpu   (RTX 6000, PyTorch 2.5.1, fp32 with TF32 off; random weights)
+[1] expanded tensors bitwise invariant under R and M
+    ok    663 tied tensors invariant (violations: []); orbit sizes {8: 2138988}
+    ok    orbit sizes divide |D4| = 8
+[2] per-layer / per-NAFBlock equivariance (random base params, fp32, all 8 elements)
+    ok    intro (RGB->reg 3x3)                   rel err 2.99e-07
+    ok    ending (reg->RGB 3x3)                  rel err 4.69e-07
+    ok    conv1 1x1                              rel err 3.01e-07
+    ok    conv2 depthwise 3x3                    rel err 1.55e-07
+    ok    conv3 1x1                              rel err 2.67e-07
+    ok    sca (pool + 1x1)                       rel err 2.49e-07
+    ok    conv4 / conv5                          rel err 4.66e-07
+    ok    norm1 LayerNorm2d                      rel err 1.62e-07
+    ok    SimpleGate                             rel err 0.00e+00
+    ok    downs.0 2x2 s2 (32->64)                rel err 3.90e-07
+    ok    downs.1 2x2 s2 (64->128)               rel err 2.79e-07
+    ok    downs.2 2x2 s2 (128->256)              rel err 4.43e-07
+    ok    downs.3 2x2 s2 (256->512)              rel err 3.31e-07
+    ok    ups.0 1x1+PixelShuffle (512->256)      rel err 6.39e-07
+    ok    ups.1 1x1+PixelShuffle (256->128)      rel err 5.85e-07
+    ok    ups.2 1x1+PixelShuffle (128->64)       rel err 3.03e-07
+    ok    ups.3 1x1+PixelShuffle (64->32)        rel err 3.05e-07
+    ok    NAFBlock enc0 (C=32)                   rel err 4.72e-07
+    ok    NAFBlock enc3.5 (C=256)                rel err 6.87e-07
+    ok    NAFBlock middle (C=512)                rel err 7.58e-07
+    ok    NAFBlock dec3 (C=32)                   rel err 3.80e-07
+    ok    control: stock NAFBlock(64)            rel err 1.46e+00 (must be large)
+[3] whole network, all 8 elements, sizes [(256, 256), (720, 1280), (1280, 720)] (cuda, fp32)
+    ok    nafnet32_d4  256x256: max err 1.19e-06 (need < 0.0001); per g 0.0e+00 9.5e-07 8.3e-07 1.1e-06 1.2e-06 1.1e-06 9.5e-07 9.5e-07; |out-in| max 0.893
+    ok    nafnet32     256x256: max err 1.05e+00 (need >= 0.01); per g 0.0e+00 8.2e-01 1.0e+00 8.5e-01 8.0e-01 8.5e-01 6.8e-01 8.0e-01; |out-in| max 0.629
+    ok    nafnet32_d4  720x1280: max err 1.46e-06 (need < 0.0001); per g 0.0e+00 1.3e-06 1.2e-06 1.5e-06 1.3e-06 1.3e-06 1.3e-06 1.3e-06; |out-in| max 0.910
+    ok    nafnet32     720x1280: max err 1.12e+00 (need >= 0.01); per g 0.0e+00 1.1e+00 1.1e+00 9.7e-01 1.0e+00 9.2e-01 9.1e-01 1.0e+00; |out-in| max 0.776
+    ok    nafnet32_d4  1280x720: max err 1.25e-06 (need < 0.0001); per g 0.0e+00 1.2e-06 1.3e-06 1.2e-06 1.1e-06 1.1e-06 1.0e-06 9.8e-07; |out-in| max 1.406
+    ok    nafnet32     1280x720: max err 9.80e-01 (need >= 0.01); per g 0.0e+00 8.6e-01 9.8e-01 8.4e-01 8.9e-01 8.9e-01 8.0e-01 7.7e-01; |out-in| max 0.703
+[4] TLC Local at 720x1280 (cuda, fp32)
+    ok    D4Local odd kernels                    max err 1.34e-06; pool kernels [(25, 25), (49, 49), (97, 97), (193, 193), (385, 385)] (need < 0.0001)
+    info  D4Local even kernels (tlc_odd False)   max err 9.16e-04; pool kernels [(24, 24), (48, 48), (96, 96), (192, 192), (384, 384)]
+    info  stock NAFNetLocal                      max err 1.11e+00; pool kernels [(24, 24), (48, 48), (96, 96), (192, 192), (384, 384)]
+[5] odd sizes: odd_avg (placement mean, exact) vs a single centred placement (approximate) (cuda, fp32)
+    ok    683x1021 plain odd_avg True : max err 6.56e-07, mean |err| 7.37e-08, 8-bit values differing 0.001 % (need < 1e-4)
+    info  683x1021 plain odd_avg False: max err 3.33e-01, mean |err| 4.23e-02, 8-bit values differing 63.387 %
+    ok    683x1021 Local odd_avg True : max err 6.11e-07, mean |err| 7.38e-08, 8-bit values differing 0.002 % (need < 1e-4)
+    info  683x1021 Local odd_avg False: max err 3.32e-01, mean |err| 4.24e-02, 8-bit values differing 63.388 %
+    ok    763x670 plain odd_avg True : max err 7.15e-07, mean |err| 8.90e-08, 8-bit values differing 0.002 % (need < 1e-4)
+    info  763x670 plain odd_avg False: max err 3.55e-01, mean |err| 3.03e-02, 8-bit values differing 46.853 %
+    ok    763x670 Local odd_avg True : max err 7.15e-07, mean |err| 8.91e-08, 8-bit values differing 0.002 % (need < 1e-4)
+    info  763x670 Local odd_avg False: max err 3.55e-01, mean |err| 3.03e-02, 8-bit values differing 46.849 %
+    ok    763x669 plain odd_avg True : max err 5.96e-07, mean |err| 6.67e-08, 8-bit values differing 0.001 % (need < 1e-4)
+    info  763x669 plain odd_avg False: max err 3.91e-01, mean |err| 4.68e-02, 8-bit values differing 70.377 %
+    ok    763x669 Local odd_avg True : max err 5.96e-07, mean |err| 6.68e-08, 8-bit values differing 0.001 % (need < 1e-4)
+    info  763x669 Local odd_avg False: max err 3.91e-01, mean |err| 4.68e-02, 8-bit values differing 70.381 %
+    ok    256x256 (even): odd_avg True == False bitwise
+[6] fp16 autocast forward + backward, 8-bit view agreement (cuda)
+    ok    fp16 forward + backward finite (loss 1.3109e-01)
+    ok    256x256: fp16 8-bit view agreement min over g 97.690 % (mean 97.715 %; >= 99.9 %: no), max |diff| 1/255; noise floor fp16-vs-fp32 same view 97.004 %
+    ok    720x1280: fp16 8-bit view agreement min over g 97.614 % (mean 97.636 %; >= 99.9 %: no), max |diff| 1/255; noise floor fp16-vs-fp32 same view 96.847 %
+[7] checkpoint round trip, export_plain
+    ok    no index buffers in the state_dict
+    ok    {"width": 32, "tie": true, "tlc_odd": true, "pad_mode": "constant", "end_scale": 0.3535533905932738, "odd_avg": true}: tied ckpt -> Local strict load, |diff| 0.0e+00
+    ok    export_plain keys / shapes / order == stock NAFNet state_dict
+    ok    plain ckpt (tie False) |diff| 0.0e+00; stock NAFNet on the export |diff| 0.0e+00 (64x96 needs no padding)
+    ok    export_plain tensors == expanded tensors
+    ok    no index buffers in the state_dict
+    ok    {"width": 48, "tie": true, "tlc_odd": true, "pad_mode": "constant", "end_scale": 0.3535533905932738, "odd_avg": true}: tied ckpt -> Local strict load, |diff| 0.0e+00
+    ok    export_plain keys / shapes / order == stock NAFNet state_dict
+    ok    plain ckpt (tie False) |diff| 0.0e+00; stock NAFNet on the export |diff| 0.0e+00 (64x96 needs no padding)
+    ok    export_plain tensors == expanded tensors
+[8] parameter counts and RNG pairing
+    ok    width 32 seed 0: RNG state after build == nafnet32's, base == stock init at representatives (ending.weight x 0.3536; 1 untied tensors equal); expanded/stock weight std worst rel diff 0.062
+    ok    width 32 seed 0 end_scale 1: base == stock init at representatives
+    ok    width 32 seed 3: RNG state after build == nafnet32's, base == stock init at representatives (ending.weight x 0.3536; 1 untied tensors equal); expanded/stock weight std worst rel diff 0.104
+    ok    width 32 seed 3 end_scale 1: base == stock init at representatives
+    ok    nafnet32_d4 {}: 2.1390M params (expected 2.14M); stock 17.11M
+    ok    width 48 seed 0: RNG state after build == nafnet32's, base == stock init at representatives (ending.weight x 0.3536; 1 untied tensors equal); expanded/stock weight std worst rel diff 0.049
+    ok    width 48 seed 0 end_scale 1: base == stock init at representatives
+    ok    width 48 seed 3: RNG state after build == nafnet32's, base == stock init at representatives (ending.weight x 0.3536; 1 untied tensors equal); expanded/stock weight std worst rel diff 0.047
+    ok    width 48 seed 3 end_scale 1: base == stock init at representatives
+    ok    nafnet32_d4 {"width": 48}: 4.7865M params (expected 4.79M); stock 38.29M
+    ok    default nafnet32 == stock NAFNet-w32 (bitwise)
+
+ALL TESTS PASSED (148s)
+
+# python scripts/test_equi.py --gpu --only 3 4 5 6 --ckpt runs/<GoPro 200k x 32 D4-NAFNet-w32>/final.pth   (trained weights)
+[3] whole network, all 8 elements, sizes [(256, 256), (720, 1280), (1280, 720)] (cuda, fp32)
+    ok    nafnet32_d4  256x256: max err 2.98e-07 (need < 0.0001); per g 0.0e+00 2.4e-07 2.1e-07 3.0e-07 3.0e-07 1.8e-07 3.0e-07 3.0e-07; |out-in| max 0.189
+    ok    nafnet32     256x256: max err 1.05e+00 (need >= 0.01); per g 0.0e+00 8.2e-01 1.0e+00 8.5e-01 8.0e-01 8.5e-01 6.8e-01 8.0e-01; |out-in| max 0.629
+    ok    nafnet32_d4  720x1280: max err 5.36e-07 (need < 0.0001); per g 0.0e+00 4.2e-07 4.8e-07 4.5e-07 5.4e-07 3.6e-07 4.8e-07 4.2e-07; |out-in| max 0.337
+    ok    nafnet32     720x1280: max err 1.12e+00 (need >= 0.01); per g 0.0e+00 1.1e+00 1.1e+00 9.7e-01 1.0e+00 9.2e-01 9.1e-01 1.0e+00; |out-in| max 0.776
+    ok    nafnet32_d4  1280x720: max err 4.65e-06 (need < 0.0001); per g 0.0e+00 4.4e-06 4.5e-06 4.6e-06 3.4e-06 3.8e-06 4.5e-06 4.5e-06; |out-in| max 1.125
+    ok    nafnet32     1280x720: max err 9.80e-01 (need >= 0.01); per g 0.0e+00 8.6e-01 9.8e-01 8.4e-01 8.9e-01 8.9e-01 8.0e-01 7.7e-01; |out-in| max 0.703
+[4] TLC Local at 720x1280 (cuda, fp32)
+    ok    D4Local odd kernels                    max err 5.96e-07; pool kernels [(25, 25), (49, 49), (97, 97), (193, 193), (385, 385)] (need < 0.0001)
+    info  D4Local even kernels (tlc_odd False)   max err 5.66e-03; pool kernels [(24, 24), (48, 48), (96, 96), (192, 192), (384, 384)]
+    info  stock NAFNetLocal                      max err 1.11e+00; pool kernels [(24, 24), (48, 48), (96, 96), (192, 192), (384, 384)]
+[5] odd sizes: odd_avg (placement mean, exact) vs a single centred placement (approximate) (cuda, fp32)
+    ok    683x1021 plain odd_avg True : max err 4.17e-07, mean |err| 1.82e-08, 8-bit values differing 0.000 % (need < 1e-4)
+    info  683x1021 plain odd_avg False: max err 9.48e-02, mean |err| 1.20e-03, 8-bit values differing 18.116 %
+    ok    683x1021 Local odd_avg True : max err 4.77e-07, mean |err| 1.85e-08, 8-bit values differing 0.000 % (need < 1e-4)
+    info  683x1021 Local odd_avg False: max err 1.34e-01, mean |err| 1.17e-03, 8-bit values differing 17.971 %
+    ok    763x670 plain odd_avg True : max err 2.63e-05, mean |err| 2.16e-06, 8-bit values differing 0.020 % (need < 1e-4)
+    info  763x670 plain odd_avg False: max err 7.45e+00, mean |err| 4.95e-01, 8-bit values differing 33.182 %
+    ok    763x670 Local odd_avg True : max err 3.15e-05, mean |err| 2.91e-06, 8-bit values differing 0.011 % (need < 1e-4)
+    info  763x670 Local odd_avg False: max err 1.34e+01, mean |err| 1.23e+00, 8-bit values differing 25.638 %
+    ok    763x669 plain odd_avg True : max err 2.10e-05, mean |err| 2.55e-06, 8-bit values differing 0.008 % (need < 1e-4)
+    info  763x669 plain odd_avg False: max err 1.88e+01, mean |err| 2.30e+00, 8-bit values differing 36.767 %
+    ok    763x669 Local odd_avg True : max err 2.47e-05, mean |err| 1.98e-06, 8-bit values differing 0.009 % (need < 1e-4)
+    info  763x669 Local odd_avg False: max err 1.38e+01, mean |err| 1.61e+00, 8-bit values differing 36.700 %
+    ok    256x256 (even): odd_avg True == False bitwise
+[6] fp16 autocast forward + backward, 8-bit view agreement (cuda)
+    ok    fp16 forward + backward finite (loss 4.8785e-05)
+    ok    256x256: fp16 8-bit view agreement min over g 99.721 % (mean 99.725 %; >= 99.9 %: no), max |diff| 1/255; noise floor fp16-vs-fp32 same view 99.605 %
+    ok    720x1280: fp16 8-bit view agreement min over g 99.458 % (mean 99.462 %; >= 99.9 %: no), max |diff| 1/255; noise floor fp16-vs-fp32 same view 99.274 %
+
+ALL TESTS PASSED (89s)

@@ -1,0 +1,7 @@
+# Tested with Python 3.11, CUDA 12.x and the versions in the comments.
+torch>=2.2            # 2.x with torch.compile; experiments ran on the version noted in experiments/README.md
+numpy
+pillow
+scikit-image
+opencv-python-headless   # RealBlur evaluation (ECC alignment)
+matplotlib               # check_dataset.py only
